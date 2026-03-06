@@ -8,6 +8,7 @@ import { Style } from './databinding/style/style';
 import { EventBinding } from './event-binding/event-binding';
 import { TwoWayBinding } from './databinding/two-way/two-way';
 import { PropertyBinding } from './databinding/property/property';
+import { Products } from './products/products';
 
 export const routes: Routes = [
     { path: 'home', component: Home},
@@ -18,5 +19,5 @@ export const routes: Routes = [
     { path: 'attribute', component: Attribute},
     { path: 'class', component: Class},
     { path: 'style', component: Style},
-    { path: '', redirectTo: 'home', pathMatch: 'full'}
+    { path: '', redirectTo: 'home', pathMatch: 'full'},
 ];
