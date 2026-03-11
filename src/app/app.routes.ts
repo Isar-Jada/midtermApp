@@ -1,14 +1,14 @@
 import { Routes } from '@angular/router';
 import { Home } from './Component/home/home';
 import { Interpolation } from './databinding/interpolation/interpolation';
-
 import { Attribute } from './databinding/attribute/attribute';
 import { Class } from './databinding/class/class';
 import { Style } from './databinding/style/style';
 import { EventBinding } from './event-binding/event-binding';
 import { TwoWayBinding } from './databinding/two-way/two-way';
 import { PropertyBinding } from './databinding/property/property';
-import { Products } from './products/products';
+import { ProductsList } from './products/products-list/products-list';
+import { ProductDetails } from './products/product-details/product-details';
 
 export const routes: Routes = [
     { path: 'home', component: Home},
@@ -20,4 +20,14 @@ export const routes: Routes = [
     { path: 'class', component: Class},
     { path: 'style', component: Style},
     { path: '', redirectTo: 'home', pathMatch: 'full'},
+    { path: 'product-list', 
+        component: ProductsList, 
+        children: [
+        {
+            path: ':id',
+            children: [
+                { path: 'product-details', component: ProductDetails}
+            ]
+        },
+    ]}
 ];
