@@ -14,7 +14,8 @@
                 <td>{{e.name}}</td>
                 <td>{{e.status}}</td>
                 <td>
-                    <a routerLink="['/product-list', e.id, 'product-details']" (onClick) = "getProduct(e)">View</a>
+                    <a [routerLink]="['/product-list', e.id, 'product-details']" (click)="getProduct(e)">View</a>
+
                 </td>
             </tr>
         }

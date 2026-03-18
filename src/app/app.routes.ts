@@ -9,6 +9,8 @@ import { TwoWayBinding } from './databinding/two-way/two-way';
 import { PropertyBinding } from './databinding/property/property';
 import { ProductsList } from './products/products-list/products-list';
 import { ProductDetails } from './products/product-details/product-details';
+import { SuppliersList } from './components/suppliers-list/suppliers-list';
+import { SupplierDetails } from './Component/supplier-details/supplier-details';
 
 export const routes: Routes = [
     { path: 'home', component: Home},
@@ -20,14 +22,8 @@ export const routes: Routes = [
     { path: 'class', component: Class},
     { path: 'style', component: Style},
     { path: '', redirectTo: 'home', pathMatch: 'full'},
-    { path: 'product-list', 
-        component: ProductsList, 
-        children: [
-        {
-            path: ':id',
-            children: [
-                { path: 'product-details', component: ProductDetails}
-            ]
-        },
-    ]}
+    { path: 'product-list', component: ProductsList },
+    { path: 'product-list/:id/product-details', component: ProductDetails },
+    { path: 'suppliers', component: SuppliersList },
+    { path: 'suppliers/:id', component: SupplierDetails }
 ];
